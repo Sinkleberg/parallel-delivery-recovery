@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parallel delivery recovery</title>
+<link rel="stylesheet" href="report.css">
+<script defer src="evidence/data.js"></script>
+<script defer src="report.js"></script>
+</head>
+<body><main>
+<header class="mast"><span class="identity"><span class="sign" aria-hidden="true">&#8644;</span> Delivery reliability</span>
+<a href="evidence/result.json">Run evidence <span aria-hidden="true">&#8599;</span></a></header>
+<section class="hero">
+  <div><h1>Parallel delivery recovery</h1>
+  <p>A worker stopped after the receiver committed. Its replacement replayed the delivery without adding stock twice.</p></div>
+  <div class="metrics" id="metrics" aria-label="Measured result"></div>
+</section>
+<section class="panel" aria-labelledby="panel-title">
+  <header class="panel-head">
+    <div><h2 id="panel-title">The delivery that survived</h2><p id="panel-summary"></p></div>
+    <nav aria-label="Review controls">
+      <button type="button" data-view="recovery" aria-pressed="true">Crash &amp; recovery</button>
+      <button type="button" data-view="parallel" aria-pressed="false">Parallel workers</button>
+      <button type="button" data-view="replay" aria-pressed="false">Full replay</button>
+    </nav>
+  </header>
+  <div id="panel-body"></div>
+</section>
+<section class="outcomes" id="outcomes" aria-label="Failure controls"></section>
+<footer><span>Fictional inventory deliveries · native Node workers and .NET 8 receiver on local loopback</span><a href="evidence/result.json">Inspect exact results</a></footer>
+</main></body>
+</html>
