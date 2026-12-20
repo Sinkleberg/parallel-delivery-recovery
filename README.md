@@ -1,5 +1,7 @@
 # Parallel delivery recovery
 
+![Seven workers and 2,052 inventory adjustments. A full replay produced zero additional stock changes.](evidence/cover.png)
+
 I tested real Node worker processes against a separate .NET 8 inventory receiver and forced one worker to stop after the receiver acknowledged a committed stock change. A replacement worker reclaimed the delivery and reused its receipt, so the stock changed once. The full run reconciled 2,052 effects by tenant, event key, SKU and signed quantity, and replaying all 2,052 added zero effects.
 
 ![Measured worker crash and replay swimlane](evidence/parallel-delivery.png)
